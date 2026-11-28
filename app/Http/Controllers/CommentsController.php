@@ -33,7 +33,7 @@ class CommentsController extends Controller
             'success' => true,
             'message' => 'Berhasil komentar',
             'data' => $comment
-        ]);
+        ], 201);
     }
 
     public function destroy(int $id)
