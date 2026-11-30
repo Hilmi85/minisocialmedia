@@ -3,22 +3,20 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\JWTAuthController;
+use App\Http\Middleware\JWTMiddleware;
 use App\Http\Controllers\PostsController;
 use App\Http\Controllers\CommentsController;
 use App\Http\Controllers\LikesController;
 use App\Http\Controllers\MessagesController;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
-
 Route::prefix('v1')->group(function() {
 
     //AUTH
     Route::post('register', [JWTAuthController::class, 'register']);
+    Route::post('login', [JWTAuthController::class, 'login']);
 
     //POST
-    Route::prefix('posts')->group(function() {
+    Route::middleware(JWTMiddleware::class)->prefix('posts')->group(function() {
         Route::get('/', [PostsController::class, 'index']); //mengambil semua data
         Route::post('/', [PostsController::class, 'store']); //menyimpan data
         Route::get('{id}', [PostsController::class, 'show']); //mengambil detail data by ID
@@ -27,19 +25,19 @@ Route::prefix('v1')->group(function() {
     });
 
     //COMMENTS
-    Route::prefix('comments')->group(function() {
+    Route::middleware(JWTMiddleware::class)->prefix('comments')->group(function() {
         Route::post('/', [CommentsController::class, 'store']);
         Route::delete('{id}', [CommentsController::class, 'destroy']);
     });
 
     //LIKES
-    Route::prefix('likes')->group(function() {
+    Route::middleware(JWTMiddleware::class)->prefix('likes')->group(function() {
         Route::post('/', [LikesController::class, 'store']);
         Route::delete('{id}', [LikesController::class, 'destroy']);
     });
 
     //MESSAGES
-    Route::prefix('messages')->group(function() {
+    Route::middleware(JWTMiddleware::class)->prefix('messages')->group(function() {
         Route::post('/', [MessagesController::class, 'store']);
         Route::get('{id}', [MessagesController::class, 'show']);
         Route::get('/getMessages/{user_id}', [MessagesController::class, 'getMessages']);
