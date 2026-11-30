@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\JWTAuthController;
 use App\Http\Controllers\PostsController;
 use App\Http\Controllers\CommentsController;
 use App\Http\Controllers\LikesController;
@@ -12,6 +13,10 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::prefix('v1')->group(function() {
+
+    //AUTH
+    Route::post('register', [JWTAuthController::class, 'register']);
+
     //POST
     Route::prefix('posts')->group(function() {
         Route::get('/', [PostsController::class, 'index']); //mengambil semua data
