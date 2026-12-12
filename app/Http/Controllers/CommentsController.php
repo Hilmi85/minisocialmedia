@@ -31,6 +31,8 @@ class CommentsController extends Controller
             'content' => $request->content
         ]);
 
+        $comment->load('user');
+
         return response()->json([
             'success' => true,
             'message' => 'Berhasil komentar',

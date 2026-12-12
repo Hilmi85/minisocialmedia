@@ -11,7 +11,13 @@ class PostsController extends Controller
 {
     public function index()
     {
-        $posts = Post::with(['user', 'comments', 'likes'])->get();
+        $posts = Post::with([
+                'user',
+                'comments.user',
+                'likes.user',
+            ])
+            ->latest()
+            ->get();
 
         return response()->json([
             'success' => true,
@@ -41,6 +47,8 @@ class PostsController extends Controller
             'image_url' => $request->image_url,
         ]);
 
+        $post->load(['user', 'comments.user', 'likes.user']);
+
         return response()->json([
             'success' => true,
             'message' => 'Berhasil membuat post baru.',
@@ -50,7 +58,7 @@ class PostsController extends Controller
 
     public function show($id)
     {
-        $post = Post::find($id);
+        $post = Post::with(['user', 'comments.user', 'likes.user'])->find($id);
 
         return response()->json([
             'success' => true,
@@ -78,6 +86,7 @@ class PostsController extends Controller
         $post->image_url = $request->image_url;
 
         $post->save();
+        $post->load(['user', 'comments.user', 'likes.user']);
 
         return response()->json([
             'success' => true,

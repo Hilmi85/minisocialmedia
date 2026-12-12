@@ -29,6 +29,8 @@ class LikesController extends Controller
             'post_id' => $request->post_id
         ]);
 
+        $like->load('user');
+
         return response()->json([
             'success' => true,
             'message' => 'Anda menyukai ini',

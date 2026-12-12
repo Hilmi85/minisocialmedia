@@ -9,6 +9,8 @@
 .env
 .env.backup
 .env.production
+/.env.*
+!/.env.example
 .phpactor.json
 .phpunit.result.cache
 Homestead.json
@@ -21,3 +23,6 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+
+# Local project notes can contain private setup details.
+/PROJECT_GUIDE.md

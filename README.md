@@ -1,3 +1,79 @@
+# Aura — Mini Social Media
+
+Aura adalah ruang sosial yang tenang: berbagi cerita, berdiskusi, dan mengobrol tanpa distraksi. Antarmuka dibangun sebagai SPA ringan di atas Laravel + JWT, dengan tema terang/gelap dan tata letak responsif.
+
+## Menjalankan proyek
+
+```powershell
+composer install
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+php artisan key:generate
+php artisan jwt:secret
+
+php artisan migrate --seed
+
+npm install
+composer run dev # satu perintah untuk Laravel dan Vite
+```
+
+Buka `http://127.0.0.1:8000` untuk halaman masuk. Untuk demo, buka `http://127.0.0.1:8000/demo`.
+
+**Akun demo:** `demo@aura.app` / `password`
+
+Untuk produksi, jalankan `npm run build` agar aset dimuat dari `public/build`.
+
+## Struktur frontend
+
+```
+resources/
+├── css/app.css              # design system, komponen, animasi
+├── views/
+│   ├── auth.blade.php       # halaman masuk & daftar
+│   └── app.blade.php        # shell aplikasi
+└── js/
+    ├── app-runtime.js               # orkestrasi SPA & routing
+    ├── auth.js              # logika autentikasi
+    ├── core/                # api, session, router, data, events, format
+    ├── ui/                  # ikon, avatar, toast, modal, lightbox, tema, waktu
+    ├── layouts/              # sidebar, navigasi mobile, right rail
+    └── features/
+        ├── feed/            # beranda, composer, people strip
+        ├── posts/           # kartu cerita, editor, update, hapus
+        ├── comments/        # balasan & thread
+        ├── likes/           # tombol suka
+        ├── messages/        # inbox & percakapan
+        ├── profile/         # profil pengguna
+        ├── explore/         # jelajah & pencarian
+        ├── activity/        # aktivitas
+        ├── bookmarks/       # cerita tersimpan
+        ├── follow/          # ikuti pengguna
+        ├── share/           # bagikan tautan
+        └── search/          # command palette (Ctrl/Cmd + K)
+```
+
+Setiap fitur berada di folder sendiri agar mudah ditemukan, diubah, dan diuji.
+
+## API
+
+Endpoint berada di `/api/v1` dan dilindungi JWT (kecuali `register` dan `login`):
+
+| Method | Endpoint | Keterangan |
+| --- | --- | --- |
+| POST | `/register`, `/login` | Autentikasi |
+| GET | `/me` | Profil sesi aktif |
+| POST | `/logout` | Akhiri sesi |
+| GET/POST | `/posts` | Daftar & buat cerita |
+| GET/PUT/DELETE | `/posts/{id}` | Detail, sunting, hapus |
+| POST | `/comments`, `/likes` | Balasan & suka |
+| DELETE | `/comments/{id}`, `/likes/{id}` | Hapus balasan & suka |
+| GET | `/users`, `/users/{id}` | Direktori & profil pengguna |
+| GET/POST | `/messages` | Inbox & kirim pesan |
+| GET | `/messages/conversation/{userId}` | Utas percakapan |
+
+---
+
+# Laravel
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
