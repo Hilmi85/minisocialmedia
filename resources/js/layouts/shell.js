@@ -16,11 +16,10 @@ let shellEventsBound = false;
 
 export function renderShell() {
     const sidebar = document.getElementById('sidebar');
-    const header = document.getElementById('mobile-header');
     const bottomNav = document.getElementById('mobile-nav');
     const user = data.user;
 
-    if (!user || !sidebar || !header || !bottomNav) return;
+    if (!user || !sidebar || !bottomNav) return;
 
     const demoExitBanner = document.querySelector('[data-demo-exit-banner]');
     if (demoExitBanner) {
@@ -29,7 +28,6 @@ export function renderShell() {
     }
 
     sidebar.querySelector('[data-shell-desktop-avatar]').innerHTML = avatar(user, { size: 'sm', online: true });
-    header.querySelector('[data-shell-mobile-avatar]').innerHTML = avatar(user, { size: 'sm' });
     sidebar.querySelector('[data-shell-name]').textContent = user.name || 'Anggota Aura';
     sidebar.querySelector('[data-shell-handle]').textContent = `@${handleOf(user)}`;
     sidebar.querySelector('[data-search-shortcut]').textContent = shortcutLabel();

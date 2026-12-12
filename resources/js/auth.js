@@ -2,7 +2,6 @@ import { api } from './core/api';
 import { getToken, storeSession, clearSession } from './core/session';
 import { bindThemeToggle, initTheme } from './ui/theme';
 import { toast } from './ui/toast';
-import { firstName } from './core/format';
 
 initTheme();
 bindThemeToggle(document);
@@ -28,8 +27,8 @@ const errorText = document.querySelector('[data-auth-error-text]');
 
 const headings = {
     login: {
-        title: 'Senang melihatmu lagi.',
-        subtitle: 'Masuk untuk melanjutkan percakapan dan cerita yang tertunda.',
+        title: 'Masuk ke Aura',
+        subtitle: 'Masukkan email dan kata sandi Anda.',
     },
     register: {
         title: 'Mulai dengan tenang.',
@@ -70,7 +69,7 @@ document.querySelectorAll('[data-auth-tab]').forEach((button) => {
 setTab(authMode === 'register' ? 'register' : 'login', { focusInput: false });
 
 if (authMode === 'login' && new URLSearchParams(window.location.search).get('registered') === '1') {
-    toast.success('Akun berhasil dibuat', 'Silakan masuk menggunakan email dan kata sandi barumu.');
+    toast.success('Akun berhasil dibuat', 'Silakan masuk dengan email dan kata sandi Anda.');
     const currentQuery = new URLSearchParams(window.location.search);
     currentQuery.delete('registered');
     const cleanQuery = currentQuery.toString();
@@ -134,8 +133,8 @@ function handleApiError(form, error) {
         Object.entries(error.fields).forEach(([field, message]) => setFieldError(form, field, message));
     }
 
-    showError(error.message || 'Terjadi kesalahan. Coba lagi.');
-    toast.error('Belum berhasil', error.message || 'Periksa kembali datamu.');
+    showError(error.message || 'Terjadi kesalahan. Silakan coba lagi.');
+    toast.error('Permintaan gagal', error.message || 'Periksa kembali data Anda.');
 }
 
 // Password visibility toggles ------------------------------------------------
@@ -205,11 +204,11 @@ loginForm?.addEventListener('submit', async (event) => {
 
     let invalid = false;
     if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-        setFieldError(loginForm, 'email', 'Masukkan alamat email yang valid.');
+        setFieldError(loginForm, 'email', 'Alamat email tidak valid.');
         invalid = true;
     }
     if (!password) {
-        setFieldError(loginForm, 'password', 'Kata sandi wajib diisi.');
+        setFieldError(loginForm, 'password', 'Kata sandi harus diisi.');
         invalid = true;
     }
     if (invalid) return;
@@ -224,7 +223,7 @@ loginForm?.addEventListener('submit', async (event) => {
         const me = await api.auth.me();
         storeSession(null, me?.data ?? null);
 
-        toast.success(`Selamat datang, ${firstName(me?.data?.name)}`, 'Menyiapkan ruangmu…');
+        toast.success('Berhasil masuk');
         window.setTimeout(() => window.location.replace(authUrls.app), 650);
     } catch (error) {
         clearSession();
@@ -302,7 +301,7 @@ if (authMode === 'demo' && loginForm) {
 }
 
 document.querySelector('[data-forgot]')?.addEventListener('click', () => {
-    toast.info('Reset kata sandi', 'Fitur pemulihan kata sandi sedang disiapkan. Untuk sekarang, hubungi admin Aura.');
+    toast.info('Pemulihan kata sandi', 'Fitur ini belum tersedia. Hubungi administrator Aura.');
 });
 
 // Focus the first input when the page is ready.

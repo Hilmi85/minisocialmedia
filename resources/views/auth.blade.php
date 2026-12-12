@@ -175,12 +175,12 @@
                 </div>
 
                 <div class="mb-8">
-                    <p class="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-iris">Selamat datang di Aura</p>
+                    <p class="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-iris">Akses akun</p>
                     <h2 data-auth-heading class="text-balance font-display text-[40px] leading-[1.04] tracking-tight text-ink sm:text-[44px]">
-                        Senang melihatmu lagi.
+                        Masuk ke Aura
                     </h2>
                     <p data-auth-subheading class="mt-3 text-[13.5px] leading-relaxed text-muted">
-                        Masuk untuk melanjutkan percakapan dan cerita yang tertunda.
+                        Masukkan email dan kata sandi Anda.
                     </p>
                 </div>
 
@@ -200,7 +200,7 @@
                         <label class="field-label" for="login-email">Alamat email</label>
                         <div class="auth-input-wrap relative">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="auth-input-icon pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted/60 transition-colors"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            <input id="login-email" name="email" type="email" autocomplete="email" class="input input-icon" placeholder="namamu@email.com" required>
+                            <input id="login-email" name="email" type="email" autocomplete="email" class="input input-icon" placeholder="nama@domain.com" required>
                         </div>
                         <p data-field-error="email" class="mt-1.5 hidden text-[11.5px] font-medium text-coral"></p>
                     </div>
@@ -208,7 +208,7 @@
                     <div>
                         <div class="mb-2 flex items-center justify-between">
                             <label class="field-label !mb-0" for="login-password">Kata sandi</label>
-                            <button type="button" data-forgot class="text-[11.5px] font-semibold text-muted transition hover:text-iris">Lupa sandi?</button>
+                            <button type="button" data-forgot class="text-[11.5px] font-semibold text-muted transition hover:text-iris">Lupa kata sandi?</button>
                         </div>
                         <div class="auth-input-wrap relative">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="auth-input-icon pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted/60 transition-colors"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke-linecap="round"/></svg>
@@ -226,7 +226,7 @@
                     </label>
 
                     <button type="submit" data-submit class="btn-primary group mt-2 w-full !py-3.5 text-[14px]">
-                        <span data-submit-label>Masuk ke Aura</span>
+                        <span data-submit-label>Masuk</span>
                         <span data-submit-spinner class="hidden h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"><path d="M4 12h16M14 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
@@ -299,16 +299,12 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4zM18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </span>
                     <span class="min-w-0 flex-1">
-                        <span class="block text-[12.5px] font-bold text-ink">Jelajahi dengan akun demo</span>
-                        <span class="block text-[11px] text-muted">demo@aura.app · password</span>
+                        <span class="block text-[12.5px] font-bold text-ink">Gunakan akun demo</span>
+                        <span class="block text-[11px] text-muted">demo@aura.app · Kata sandi: password</span>
                     </span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 shrink-0 text-muted transition-transform duration-300 group-hover:translate-x-1"><path d="M4 12h16M14 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
 
-                <p class="mt-7 text-center text-[11.5px] leading-relaxed text-muted/70">
-                    Dengan melanjutkan, kamu bergabung dengan komunitas yang saling menjaga.
-                    <span class="block">Aura tidak menjual datamu. Tidak pernah.</span>
-                </p>
             </div>
         </section>
     </div>
